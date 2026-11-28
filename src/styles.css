@@ -1,0 +1,190 @@
+/*
+ * Tailwind v4 entry: config lives here. Keep every @import in this top block.
+ * Never @import a remote URL; fonts load via <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "LXGW WenKai TC", "Kaiti SC", "KaiTi", serif;
+  --font-display: "ZCOOL KuaiLe", "LXGW WenKai TC", sans-serif;
+  --font-hand: "Long Cang", "LXGW WenKai TC", cursive;
+
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-sway: sway 6s ease-in-out infinite;
+  --animate-flicker: flicker 0.9s ease-in-out infinite;
+  --animate-pop: pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  --animate-smoke: smoke 1.6s ease-out both;
+  --animate-confetti: confetti 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) both;
+  --animate-twinkle: twinkle 2.4s ease-in-out infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-wiggle: wiggle 1.6s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-14px) rotate(2deg); }
+  }
+  @keyframes sway {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(18px); }
+  }
+  @keyframes flicker {
+    0%, 100% { transform: scale(1, 1) rotate(-3deg); }
+    50% { transform: scale(0.9, 1.12) rotate(4deg); }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.2) rotate(-12deg); opacity: 0; }
+    100% { transform: scale(1) rotate(-4deg); opacity: 1; }
+  }
+  @keyframes smoke {
+    0% { opacity: 0.9; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-16px); }
+  }
+  @keyframes confetti {
+    0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 1; }
+    100% { transform: translate3d(var(--drift, 0), 110vh, 0) rotate(720deg); opacity: 0.9; }
+  }
+  @keyframes twinkle {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(0.75); opacity: 0.6; }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-cream: var(--cream);
+  --color-coral: var(--coral);
+  --color-sun: var(--sun);
+  --color-mint: var(--mint);
+  --color-sky: var(--sky);
+  --color-berry: var(--berry);
+  --color-night: var(--night);
+  --color-night-foreground: var(--night-foreground);
+}
+
+/* Hand-drawn storybook palette: warm paper, soft crayon colours, brown ink. */
+:root {
+  --radius: 1rem;
+  --ink: oklch(0.34 0.05 50);
+  --cream: oklch(0.985 0.025 90);
+  --coral: oklch(0.76 0.13 28);
+  --sun: oklch(0.87 0.14 88);
+  --mint: oklch(0.82 0.08 165);
+  --sky: oklch(0.85 0.07 230);
+  --berry: oklch(0.6 0.11 255);
+  --night: oklch(0.33 0.07 262);
+  --night-foreground: oklch(0.97 0.03 90);
+
+  --background: oklch(0.955 0.035 85);
+  --foreground: var(--ink);
+  --card: var(--cream);
+  --card-foreground: var(--ink);
+  --popover: var(--cream);
+  --popover-foreground: var(--ink);
+  --primary: var(--coral);
+  --primary-foreground: oklch(0.25 0.05 40);
+  --secondary: var(--mint);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.92 0.035 85);
+  --muted-foreground: oklch(0.52 0.05 55);
+  --accent: var(--sun);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.6 0.2 27);
+  --destructive-foreground: var(--cream);
+  --border: oklch(0.34 0.05 50 / 25%);
+  --input: oklch(0.34 0.05 50 / 35%);
+  --ring: var(--coral);
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --shadow-page: 5px 7px 0 0 color-mix(in oklab, var(--ink) 18%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    background-image: var(--grain);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+/* Wobbly crayon outline, driven by the #crayon SVG filter rendered on the page. */
+@utility crayon {
+  filter: url(#crayon);
+}
+
+/* Irregular hand-inked box, like a panel drawn with a marker. */
+@utility sketch {
+  border: 2.5px solid var(--ink);
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+}
+
+@utility sketch-soft {
+  border: 2.5px solid var(--ink);
+  border-radius: 28px 60px 32px 54px / 56px 30px 58px 34px;
+}
+
+@utility page-shadow {
+  box-shadow: var(--shadow-page);
+}
+
+@utility paper {
+  background-color: var(--cream);
+  background-image: var(--grain);
+}
+
+/* Soft watercolour wash used behind illustrations. */
+@utility wash {
+  border-radius: 50%;
+  filter: blur(38px);
+  opacity: 0.6;
+}
+
+@utility origin-fill-bottom {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+@utility origin-fill-center {
+  transform-box: fill-box;
+  transform-origin: center;
+}
