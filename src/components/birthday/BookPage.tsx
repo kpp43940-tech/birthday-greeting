@@ -55,6 +55,9 @@ export function BookPage({
           {next ? "下一页 →" : "回到封面 ↺"}
         </Link>
       </nav>
+      <p className="mx-auto mt-4 max-w-3xl px-5 text-center text-xs text-muted-foreground">
+        为了让网站主人了解大家的体验，本次浏览的页面和主动选择的内容会以匿名方式记录，不收集姓名或联系方式。
+      </p>
     </main>
   );
 }

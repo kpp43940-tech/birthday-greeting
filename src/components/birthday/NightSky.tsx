@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type PointerEvent } from "react";
 import { PRESET_WISHES } from "@/lib/book";
 import { SketchButton } from "./Chapter";
+import { trackWishSelection } from "@/lib/visitor-tracking";
 
 const STORAGE_KEY = "birthday-wishes";
 const COLOR_VARS = ["--coral", "--sun", "--mint", "--sky", "--cream"];
@@ -24,7 +25,11 @@ export function NightSky({ name, no }: { name: string; no: string }) {
   useEffect(() => {
     try {
       const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
-      if (Array.isArray(saved)) setWishes(saved.filter((w): w is string => typeof w === "string"));
+      if (Array.isArray(saved)) {
+        const restored = saved.filter((w): w is string => typeof w === "string");
+        setWishes(restored);
+        trackWishSelection(restored);
+      }
     } catch {
       /* ignore broken storage */
     }
@@ -129,6 +134,7 @@ export function NightSky({ name, no }: { name: string; no: string }) {
 
   const save = (next: string[]) => {
     setWishes(next);
+    trackWishSelection(next);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     } catch {

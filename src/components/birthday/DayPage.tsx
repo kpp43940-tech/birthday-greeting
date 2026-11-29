@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { DAY, pageNo, type DayPart, type PagePath } from "@/lib/book";
 import { BookPage } from "./BookPage";
+import { trackDiarySelection } from "@/lib/visitor-tracking";
 import { Chapter, SketchButton } from "./Chapter";
 
 function Art({ part }: { part: DayPart }) {
@@ -85,14 +86,19 @@ function DayContent({ part, path, party }: { part: DayPart; path: PagePath; part
   useEffect(() => {
     try {
       const saved: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
-      if (Array.isArray(saved)) setPicked(saved.filter((t): t is string => typeof t === "string"));
+      if (Array.isArray(saved)) {
+        const restored = saved.filter((t): t is string => typeof t === "string");
+        setPicked(restored);
+        trackDiarySelection(part, restored);
+      }
     } catch {
       /* ignore broken storage */
     }
-  }, [key]);
+  }, [key, part]);
 
   const save = (next: string[]) => {
     setPicked(next);
+    trackDiarySelection(part, next);
     try {
       localStorage.setItem(key, JSON.stringify(next));
     } catch {
